@@ -1,4 +1,4 @@
-package com.mycompany.code;
+package com.mycompany.code.donation;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

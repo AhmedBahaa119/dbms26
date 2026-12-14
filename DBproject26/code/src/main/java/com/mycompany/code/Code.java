@@ -11,8 +11,9 @@ public class Code {
 
         // Data Seeding
         DataSeeder ds = new DataSeeder(emf);
-        ds.createDonor(2, "Mr Y");
+        ds.createDonor(3, "Mr ~~");
         
+        ds.createTestVolunteer();
 
         emf.close();
     }
