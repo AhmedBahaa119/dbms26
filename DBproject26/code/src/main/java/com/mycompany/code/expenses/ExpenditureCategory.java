@@ -1,34 +1,43 @@
-
 package com.mycompany.code.expenses;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "expenditure_category")
-public class ExpenditureCategory{
+public class ExpenditureCategory {
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @Id
-    private int id;
+  @Column(nullable = false, unique = true, length = 100)
+  private String name;
 
-    @Column(nullable = false, length = 100, unique = true)
-    private String name;
+  public ExpenditureCategory() {
+  }
 
-    public ExpenditureCategory() {
-    }
+  public ExpenditureCategory(String name) {
+    this(null, name);
+  }
 
-    public int getId() {
-        return id;
-    }
+  public ExpenditureCategory(Long id, String name) {
+    this.id = id;
+    this.name = name;
+  }
 
-    public void setId(int id) {
-        this.id = id;
-    }
+  public Long getId() {
+    return id;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public String getName() {
+    return name;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public void setName(String name) {
+    this.name = name;
+  }
 }

@@ -1,5 +1,7 @@
 package com.mycompany.code;
 
+import com.mycompany.code.expenses.ExpenditureCategory;
+
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
@@ -10,13 +12,13 @@ public class Code {
 
         // Data Seeding
         DataSeeder ds = new DataSeeder(emf);
-        ds.createDonor(2, "Mr Y");
+        // ds.createDonor(2, "Mr Y");
 
-        ExpenditureCategory testCategory = ds.createExpenditureCategory("Test Category");
+        ExpenditureCategory testCategory = ds.createExpenditureCategory("Test Category 2");
         ds.createExpenditure(100.0, "Test Expenditure", testCategory);
-        ds.createDonor(3, "Mr ~~");
+        // ds.createDonor(3, "Mr ~~");
         
-        ds.createTestVolunteer();
+        // ds.createTestVolunteer();
 
         emf.close();
     }

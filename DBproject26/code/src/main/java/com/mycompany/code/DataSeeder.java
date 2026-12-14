@@ -3,6 +3,8 @@ package com.mycompany.code;
 import java.time.LocalDate;
 
 import com.mycompany.code.donation.Donor;
+import com.mycompany.code.expenses.Expenditure;
+import com.mycompany.code.expenses.ExpenditureCategory;
 import com.mycompany.code.food.ORGANIZATION;
 import com.mycompany.code.hr.Volunteer;
 
@@ -57,6 +59,7 @@ public class DataSeeder {
             if (em.getTransaction().isActive())
                 em.getTransaction().rollback();
             System.out.println("ROLLBACK Creating Expenditure Category");
+            System.out.println("ERROR: "+e.getMessage());
         } finally {
             em.close();
         }
@@ -81,10 +84,13 @@ public class DataSeeder {
             if (em.getTransaction().isActive())
                 em.getTransaction().rollback();
             System.out.println("ROLLBACK Creating Expenditure");
+            System.out.println("ERROR: "+e.getMessage());
         } finally {
             em.close();
         }
         return null;
+    }
+    
     public Volunteer createTestVolunteer() {
         EntityManager em = emf.createEntityManager();
         EntityTransaction tx = em.getTransaction();
