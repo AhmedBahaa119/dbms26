@@ -1,8 +1,16 @@
 package com.mycompany.code.donation;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
@@ -10,21 +18,37 @@ import jakarta.persistence.Table;
 public class Donor {
 
     @Id
-    private int id;
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "donor_gen")
+    @SequenceGenerator(name = "donor_gen", sequenceName = "donor_seq",
+                    initialValue = 4, allocationSize = 1)
+    private Long id;
 
-    @Column(name = "name", length = 100, nullable = false)
+    @Column(nullable = false)
     private String name;
 
-    public Donor() {}
+    @OneToMany(mappedBy = "donor", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Donation> donations = new ArrayList<>();
 
-    public Donor(int id, String name) {
-        this.id = id;
+    public Donor() {
+    }
+
+    public Donor(String name) {
         this.name = name;
     }
 
-    public int getId() { return id; }
-    public void setId(int id) { this.id = id; }
+    public Long getId() {
+        return id;
+    }
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public List<Donation> getDonations() {
+        return donations;
+    }
 }
