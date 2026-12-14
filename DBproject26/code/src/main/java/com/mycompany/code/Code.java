@@ -3,7 +3,6 @@ package com.mycompany.code;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
 
-
 public class Code {
     public static void main(String[] args) {
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("myPU");
@@ -11,6 +10,10 @@ public class Code {
 
         // Data Seeding
         DataSeeder ds = new DataSeeder(emf);
+        ds.createDonor(2, "Mr Y");
+
+        ExpenditureCategory testCategory = ds.createExpenditureCategory("Test Category");
+        ds.createExpenditure(100.0, "Test Expenditure", testCategory);
         ds.createDonor(3, "Mr ~~");
         
         ds.createTestVolunteer();
