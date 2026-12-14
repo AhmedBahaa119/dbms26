@@ -14,6 +14,9 @@ public class Code {
 
         ExpenditureCategory testCategory = ds.createExpenditureCategory("Test Category");
         ds.createExpenditure(100.0, "Test Expenditure", testCategory);
+        ds.createDonor(3, "Mr ~~");
+        
+        ds.createTestVolunteer();
 
         emf.close();
     }
