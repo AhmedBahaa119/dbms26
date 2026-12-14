@@ -35,6 +35,8 @@ public class Donations {
         return null;
     }
 
+
+    // TODO: Adjust the auto gen id .. looks like ai
     public Donation createDonation(Long donorId, BigDecimal amount,
                                 PaymentMethod method, LocalDateTime time) {
         EntityManager em = emf.createEntityManager();
