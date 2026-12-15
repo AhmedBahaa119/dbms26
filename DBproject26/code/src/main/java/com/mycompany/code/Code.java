@@ -1,6 +1,7 @@
 package com.mycompany.code;
 
 import com.mycompany.code.data_seeding.DataSeeder;
+import com.mycompany.code.poor.PoorRegion;
 
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -27,6 +28,16 @@ public class Code {
         // ExpenditureCategory testCategory = ds.createExpenditureCategory("Test Category 2");
         // ds.createExpenditure(100.0, "Test Expenditure", testCategory);
         ds.donations.createDonor("Mr Z3");
+
+        PoorRegion imbaba = ds.poor.createPoorRegion(4, "Egypt", "Giza", "Imbaba", "15 El-Wehda St");
+        PoorRegion abnub = ds.poor.createPoorRegion(5, "Egypt", "Assiut", "Abnub", "3 El-Gomhoria St");
+        if (imbaba != null) {
+            ds.poor.createPoorFamily("Mahmoud Ibrahim", new BigDecimal("2500.00"), imbaba.getId());
+            ds.poor.createPoorFamily("Samira Fathy", new BigDecimal("1800.00"), imbaba.getId());
+        }
+        if (abnub != null) {
+            ds.poor.createPoorFamily("Ragab Sayed", new BigDecimal("1200.00"), abnub.getId());
+        }
         
         // ds.createTestVolunteer();
 
