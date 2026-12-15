@@ -1,54 +1,59 @@
 package com.mycompany.code.donation;
 
-import java.util.ArrayList;
-import java.util.List;
-
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.SequenceGenerator;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "donor")
-public class Donor {
+@Table(name = "donation")
+public class Donation {
+  @EmbeddedId
+  private DonationId id;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "donor_gen")
-    @SequenceGenerator(name = "donor_gen", sequenceName = "donor_seq",
-                    initialValue = 4, allocationSize = 1)
-    private Long id;
+  @ManyToOne
+  @MapsId("donorId")
+  @JoinColumn(name = "donor_id", nullable = false)
+  private Donor donor;
 
-    @Column(nullable = false)
-    private String name;
+  @Column(name = "donation_time", nullable = false)
+  private LocalDateTime donationTime;
 
-    @OneToMany(mappedBy = "donor", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Donation> donations = new ArrayList<>();
+  @Column(nullable = false, precision = 12, scale = 2)
+  private BigDecimal amount;
 
-    public Donor() {
-    }
+  @Enumerated(EnumType.STRING)
+  @Column(name = "payment_method", nullable = false)
+  private PaymentMethod paymentMethod;
 
-    public Donor(String name) {
-        this.name = name;
-    }
+  public Donation() {
+  }
 
-    public Long getId() {
-        return id;
-    }
+  public Donation(DonationId id, Donor donor, LocalDateTime donationTime,
+                  BigDecimal amount, PaymentMethod paymentMethod) {
+    this.id = id;
+    this.donor = donor;
+    this.donationTime = donationTime;
+    this.amount = amount;
+    this.paymentMethod = paymentMethod;
+  }
 
-    public String getName() {
-        return name;
-    }
+  public DonationId getId() {
+    return id;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public Donor getDonor() {
+    return donor;
+  }
 
-    public List<Donation> getDonations() {
-        return donations;
-    }
+  public LocalDateTime getDonationTime() {
+    return donationTime;
+  }
+
+  public BigDecimal getAmount() {
+    return amount;
+  }
+
+  public PaymentMethod getPaymentMethod() {
+    return paymentMethod;
+  }
 }
